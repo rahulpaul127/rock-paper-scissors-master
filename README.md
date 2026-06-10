@@ -41,7 +41,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [Frontend Mentor](https://www.frontendmentor.io/solutions/rock-paper-scissors-game-XXXXXXXXXX)
+- Solution URL: [Frontend Mentor](https://www.frontendmentor.io/solutions/rock-paper-scissors-game-PMCvjecBOk)
 - Live Site URL: [GitHub Pages](https://rahulpaul127.github.io/rock-paper-scissors-master/)
 
 ## My process
