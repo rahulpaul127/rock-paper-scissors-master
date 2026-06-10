@@ -106,6 +106,37 @@
       line-height: 0.9;
     }
 
+    .score-card__reset {
+      width: 26px;
+      height: 26px;
+      margin-top: 4px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      color: var(--score-blue);
+      background: transparent;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s, background 0.2s, transform 0.3s;
+    }
+
+    .score-card:hover .score-card__reset,
+    .score-card__reset:focus-visible {
+      opacity: 1;
+    }
+
+    .score-card__reset:hover {
+      background: rgba(0, 0, 0, 0.06);
+      transform: rotate(-180deg);
+    }
+
+    .score-card__reset:focus-visible {
+      outline: 2px solid var(--score-blue);
+      outline-offset: 2px;
+    }
+
     .game {
       position: relative;
       display: grid;
@@ -406,11 +437,65 @@
       color: var(--red-600);
     }
 
-    .rules-button {
+    .bottom-bar {
       position: fixed;
       right: 31px;
       bottom: 31px;
       z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mode-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 18px;
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      border-radius: 9px;
+      color: var(--white);
+      background: transparent;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 2.6px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .mode-toggle:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .mode-toggle.is-active {
+      border-color: var(--cyan-400);
+      background: rgba(78, 198, 218, 0.12);
+      box-shadow: 0 0 14px rgba(78, 198, 218, 0.25);
+    }
+
+    .mode-toggle__icon {
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.3s;
+    }
+
+    .mode-toggle:hover .mode-toggle__icon {
+      transform: scale(1.2);
+    }
+
+    .mode-toggle__label {
+      font-size: 16px;
+      letter-spacing: 2.6px;
+    }
+
+    .mode-toggle:focus-visible {
+      outline: 3px solid var(--white);
+      outline-offset: 5px;
+    }
+
+    .rules-button {
       width: 130px;
       min-height: 42px;
       border: 1px solid rgba(255, 255, 255, 0.86);
@@ -663,10 +748,16 @@
         min-height: 48px;
       }
 
-      .rules-button {
-        right: 50%;
+      .bottom-bar {
+        right: auto;
+        left: 50%;
         bottom: 55px;
-        transform: translateX(50%);
+        transform: translateX(-50%);
+      }
+
+      .mode-toggle__label {
+        font-size: 13px;
+        letter-spacing: 1.8px;
       }
 
       .modal-backdrop {

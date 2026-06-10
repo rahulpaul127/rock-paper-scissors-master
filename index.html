@@ -16,7 +16,8 @@
       <img class="scoreboard__logo" src="./images/logo.svg" alt="Rock Paper Scissors">
       <div class="score-card">
         <span class="score-card__label">Score</span>
-        <strong class="score-card__value" id="score">0</strong>
+        <strong class="score-card__value" id="score">12</strong>
+        <button class="score-card__reset" type="button" id="score-reset" aria-label="Reset score">↺</button>
       </div>
     </section>
 
@@ -43,7 +44,13 @@
       <p class="sr-only" id="game-status" aria-live="polite"></p>
     </section>
 
-    <button class="rules-button" type="button" id="rules-button">Rules</button>
+    <div class="bottom-bar">
+      <button class="mode-toggle" type="button" id="mode-toggle">
+        <span class="mode-toggle__icon">🦎</span>
+        <span class="mode-toggle__label" id="mode-toggle-label">Bonus Mode</span>
+      </button>
+      <button class="rules-button" type="button" id="rules-button">Rules</button>
+    </div>
   </main>
 
   <div class="modal-backdrop" id="rules-modal" hidden>

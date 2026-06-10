@@ -45,11 +45,11 @@
 
     const params = new URLSearchParams(window.location.search);
     const requestedMode = params.get("mode");
-    const mode = requestedMode === "bonus" || params.has("bonus") || window.location.hash.toLowerCase() === "#bonus"
+    let mode = requestedMode === "bonus" || params.has("bonus") || window.location.hash.toLowerCase() === "#bonus"
       ? "bonus"
       : "original";
-    const config = GAME_MODES[mode];
-    const scoreKey = `frontend-mentor-rps-score-${mode}`;
+    let config = GAME_MODES[mode];
+    let scoreKey = `frontend-mentor-rps-score-${mode}`;
 
     const app = document.querySelector(".app");
     const logo = document.querySelector(".scoreboard__logo");
@@ -67,14 +67,18 @@
     const rulesModal = document.getElementById("rules-modal");
     const rulesClose = document.getElementById("rules-close");
     const rulesImage = document.getElementById("rules-image");
+    const modeToggle = document.getElementById("mode-toggle");
+    const modeToggleLabel = document.getElementById("mode-toggle-label");
+    const scoreReset = document.getElementById("score-reset");
 
-    let score = 0;
+    let score = readScore();
     let timers = [];
     let previousFocus = null;
 
     setupMode();
     renderScore();
     renderBoard();
+    updateToggleUI();
 
     playAgain.addEventListener("click", resetRound);
     rulesButton.addEventListener("click", openRules);
@@ -82,7 +86,40 @@
     rulesModal.addEventListener("click", (event) => {
       if (event.target === rulesModal) closeRules();
     });
+    modeToggle.addEventListener("click", switchMode);
+    scoreReset.addEventListener("click", resetScore);
     document.addEventListener("keydown", handleGlobalKeydown);
+
+    function switchMode() {
+      clearTimers();
+      mode = mode === "original" ? "bonus" : "original";
+      config = GAME_MODES[mode];
+      scoreKey = `frontend-mentor-rps-score-${mode}`;
+      score = readScore();
+      setupMode();
+      renderScore();
+      renderBoard();
+      updateToggleUI();
+    }
+
+    function resetScore() {
+      score = 0;
+      renderScore();
+      saveScore();
+      resetRound();
+    }
+
+    function updateToggleUI() {
+      if (mode === "bonus") {
+        modeToggle.classList.add("is-active");
+        modeToggleLabel.textContent = "Original";
+        modeToggle.setAttribute("aria-label", "Switch to Original mode");
+      } else {
+        modeToggle.classList.remove("is-active");
+        modeToggleLabel.textContent = "Bonus Mode";
+        modeToggle.setAttribute("aria-label", "Switch to Bonus mode with Lizard and Spock");
+      }
+    }
 
     function setupMode() {
       document.documentElement.dataset.mode = mode;
@@ -94,7 +131,24 @@
       rulesImage.src = config.rules;
     }
 
+    function readScore() {
+      try {
+        const stored = window.localStorage.getItem(scoreKey);
+        if (stored === null) return 12;
+        const parsed = Number.parseInt(stored, 10);
+        return Number.isFinite(parsed) ? parsed : 12;
+      } catch {
+        return 12;
+      }
+    }
 
+    function saveScore() {
+      try {
+        window.localStorage.setItem(scoreKey, String(score));
+      } catch {
+        // The game remains playable if storage is unavailable.
+      }
+    }
 
     function renderScore() {
       scoreValue.textContent = String(score);
@@ -184,6 +238,7 @@
 
       round.classList.add("has-result");
       renderScore();
+      saveScore();
       gameStatus.textContent = result === "draw"
         ? "The round is a draw."
         : `${resultTitle.textContent}. Your score is now ${score}.`;
