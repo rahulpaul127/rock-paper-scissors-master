@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <title>Frontend Mentor | Rock, Paper, Scissors</title>
+</head>
+<body>
+  <main class="app" data-mode="original">
+    <section class="scoreboard" aria-label="Game score">
+      <img class="scoreboard__logo" src="./images/logo.svg" alt="Rock Paper Scissors">
+      <div class="score-card">
+        <span class="score-card__label">Score</span>
+        <strong class="score-card__value" id="score">0</strong>
+      </div>
+    </section>
+
+    <section class="game" aria-label="Rock Paper Scissors game">
+      <div class="choice-board" id="choice-board" data-mode="original" aria-label="Choose your weapon"></div>
+
+      <div class="round" id="round" hidden>
+        <article class="selection-card selection-card--player" id="player-card">
+          <h2 class="selection-card__label">You Picked</h2>
+          <div class="choice-wrap" id="player-choice"></div>
+        </article>
+
+        <div class="result-panel" id="result-panel">
+          <h2 class="result-panel__title" id="result-title">You Win</h2>
+          <button class="play-again" type="button" id="play-again">Play Again</button>
+        </div>
+
+        <article class="selection-card selection-card--house" id="house-card">
+          <h2 class="selection-card__label">The House Picked</h2>
+          <div class="choice-wrap" id="house-choice"></div>
+        </article>
+      </div>
+
+      <p class="sr-only" id="game-status" aria-live="polite"></p>
+    </section>
+
+    <button class="rules-button" type="button" id="rules-button">Rules</button>
+  </main>
+
+  <div class="modal-backdrop" id="rules-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="rules-title">
+      <h2 class="modal__title" id="rules-title">Rules</h2>
+      <button class="modal__close" type="button" id="rules-close" aria-label="Close rules">
+        <img src="./images/icon-close.svg" alt="">
+      </button>
+      <img class="modal__image" id="rules-image" src="./images/image-rules.svg" alt="Diagram showing which choices beat each other">
+    </section>
+  </div>
+
+  <footer class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+    Coded by <a href="#">Rahul Paul</a>.
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
