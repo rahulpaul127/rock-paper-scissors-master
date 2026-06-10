@@ -134,11 +134,11 @@
     function readScore() {
       try {
         const stored = window.localStorage.getItem(scoreKey);
-        if (stored === null) return 12;
+        if (stored === null) return 0;
         const parsed = Number.parseInt(stored, 10);
-        return Number.isFinite(parsed) ? parsed : 12;
+        return Number.isFinite(parsed) ? parsed : 0;
       } catch {
-        return 12;
+        return 0;
       }
     }
 
